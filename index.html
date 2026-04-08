@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strona</title>
+    <style>
+        *{
+            background-color: lightcyan;
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Dzien dobry</h1>
+    </header>
+    <main>
+
+        <h3>Login</h3>
+        <input type="text" id="login">
+        <br>
+        <h3>Haslo</h3>
+        <input type="text" id="haslo">
+        <br><br>
+        <button id="guzik2" onclick="loguj()">Przeslij</button>
+        <br><br><br>
+        <button id="guzik3" onclick="aler()">buton</button>
+
+        <br><br><br>
+
+        <h3>liczba a</h3>
+        <input type="number" id="a">
+        <br>
+        <h3>liczba b</h3>
+        <input type="number" id="b">
+        <br><br>
+        <button id="guzik2" onclick="podziel()">Przeslij</button>
+
+    </main>
+    <footer>
+        <h3 id="wynik"></h3>
+    </footer>
+
+    <script>   
+
+       function loguj(){
+
+            const log = "admin";
+            const pass = "1234";
+
+            const login = document.getElementById("login").value;
+            const password = document.getElementById("haslo").value;
+            const wynik = document.getElementById("wynik");
+
+            if(login == log && password == pass){
+
+                wynik.innerHTML = "Witaj!";
+
+            }else{
+
+                wynik.innerHTML = "Nie poprawny login i hasło";
+
+            }
+
+       } 
+
+
+       function aler(){
+
+            alert("dzień dobry");
+
+       }
+
+       function podziel(){
+
+            const a = document.getElementById("a").value;
+            const b = document.getElementById("b").value;
+            const wynik = document.getElementById("wynik");
+
+            if(b === 0){
+
+                throw new Error("Nie dziel przez 0 ");
+
+            }
+
+            wynik.innerHTML = a/b;
+
+        }
+
+       module.exports = { getUser, divide };
+
+    </script>
+
+</body>
+</html>
